@@ -1,0 +1,119 @@
+---
+import SiteFooter from "../components/site/SiteFooter.astro";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import { practiceAreas } from "../data/practice-areas";
+import { siteProfile } from "../data/site-profile";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const faqItems = practiceAreas.flatMap((area) =>
+  area.faq.map((item) => ({
+    area: area.title,
+    question: item.question,
+    answer: item.answer,
+  }))
+);
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`Preguntas Frecuentes | ${siteProfile.brand}`}
+  description={`Dudas legales frecuentes en derecho familiar, civil y sucesiones en ${siteProfile.city}.`}
+  schemas={[faqSchema]}
+>
+  <SiteHeader />
+
+  <main>
+    <section class="page-hero-section">
+      <div class="hero-shell page-hero-band hero-full-bleed">
+        <div class="hero-strip hero-content hidden md:block">
+          <div class="container-ultra flex items-center justify-between gap-5 px-6 py-3 text-xs text-[#c7ccd2] md:px-10 lg:px-14">
+            <span>FAQ legal</span>
+            <span>{siteProfile.city}</span>
+            <span>Dudas frecuentes antes de iniciar</span>
+          </div>
+        </div>
+        <div class="hero-content container-ultra px-6 py-12 md:px-10 md:py-16 lg:px-14 lg:py-20">
+          <p class="label-eyebrow !text-[#c9ced4]">FAQ</p>
+          <h1 class="mt-5 max-w-3xl text-4xl leading-tight font-medium text-white md:text-6xl">
+            Preguntas frecuentes antes de iniciar tu caso.
+          </h1>
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-[#d7dce2]">
+            Respuestas directas sobre tiempos, documentos y rutas legales para personas y familias en
+            {` ${siteProfile.city}`}.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider section-light">
+      <div class="container-editorial py-16 md:py-20">
+        <div class="space-y-3">
+          {
+            faqItems.map((item) => (
+              <details class="vivid-card hide-summary-marker group p-5">
+                <summary class="flex cursor-pointer items-start justify-between gap-4">
+                  <div>
+                    <p class="label-eyebrow">{item.area}</p>
+                    <p class="mt-2 text-xl font-medium text-[color:var(--color-text)]">{item.question}</p>
+                  </div>
+                  <span class="mt-1 text-[color:var(--color-muted)] transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p class="mt-4 leading-relaxed text-[color:var(--color-muted)]">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider consultation-band">
+      <div class="container-ultra consultation-grid px-6 py-16 md:px-10 md:py-20 lg:px-14">
+        <div>
+          <p class="label-eyebrow !text-[#c9ced4]">Consulta inicial</p>
+          <h2 class="mt-4 max-w-3xl text-4xl leading-tight font-medium text-white md:text-5xl">
+            Si tu duda sigue abierta, revisamos tu caso contigo.
+          </h2>
+          <p class="mt-5 max-w-3xl text-lg text-[#d3dee8]">
+            Te explico el escenario legal, documentos clave y la estrategia recomendable para tu situación en
+            {` ${siteProfile.city}`}.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <a href={siteProfile.emailHref} class="btn-gold inline-flex">{siteProfile.ctaLabel}</a>
+            <a href={siteProfile.whatsappHref} class="consultation-link">Prefiero escribir por WhatsApp</a>
+          </div>
+        </div>
+        <aside class="consultation-panel">
+          <p class="label-eyebrow !text-[#c9ced4]">En la llamada inicial</p>
+          <ul class="consultation-list mt-5">
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Identificamos la prioridad legal real.</p>
+            </li>
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Definimos riesgos y tiempos aproximados.</p>
+            </li>
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Sales con un siguiente paso claro.</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

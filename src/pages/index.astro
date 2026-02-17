@@ -1,17 +1,342 @@
 ---
+import SiteFooter from "../components/site/SiteFooter.astro";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import { articles as blogArticles } from "../data/articles";
+import { practiceAreas } from "../data/practice-areas";
+import { siteProfile } from "../data/site-profile";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
+const workSteps = [
+  {
+    title: "Diagnóstico breve",
+    description: "Entiendo tu caso, documentos y objetivo real.",
+  },
+  {
+    title: "Estrategia por escenarios",
+    description: "Opciones, riesgos, tiempos y costo estimado con transparencia.",
+  },
+  {
+    title: "Ejecución y seguimiento",
+    description: "Actualizaciones puntuales y próximos pasos por escrito.",
+  },
+];
+
+const typicalCases = [
+  {
+    title: "Incumplimiento de contrato: negociación vs demanda",
+    objective: "Definir la ruta que maximice recuperación y minimice desgaste.",
+    time: "2 a 8 semanas en negociación; más si se judicializa.",
+    documents: "Contrato, comprobantes de cumplimiento, comunicaciones y adeudo.",
+  },
+  {
+    title: "Despido: cálculo y estrategia",
+    objective: "Alinear expectativa económica con evidencia y tiempos reales.",
+    time: "1 a 3 semanas para preparar conciliación con base documental.",
+    documents: "Contrato, recibos, comunicaciones, baja y contexto de terminación.",
+  },
+  {
+    title: "Custodia y convivencia: acuerdos y vía judicial",
+    objective: "Proteger estabilidad de menores con medidas claras y viables.",
+    time: "Depende del nivel de acuerdo entre las partes y del juzgado.",
+    documents: "Actas, identificaciones, pruebas de entorno y antecedentes familiares.",
+  },
+];
+
+const testimonials = [
+  {
+    quote:
+      "En mi caso de despido, me explicó cuánto podía esperar recibir y el tiempo estimado de cada etapa.",
+    source: "Iniciales reservadas, San Luis Potosí, 2025",
+  },
+  {
+    quote:
+      "En un asunto de custodia, definimos un plan desde el inicio y en cada audiencia supe qué documento seguía.",
+    source: "Iniciales reservadas, San Luis Potosí, 2024",
+  },
+  {
+    quote:
+      "Con un conflicto de arrendamiento, me dijo qué pasos convenían primero y en qué plazo podía esperar respuesta.",
+    source: "Iniciales reservadas, San Luis Potosí, 2025",
+  },
+];
+
+const featuredArticles = [...blogArticles]
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+  .slice(0, 3);
+
+const heroCredentials = [
+  {
+    label: "Cédula profesional",
+    value: siteProfile.professionalLicense,
+    detail: "Información verificable para tu confianza.",
+  },
+  {
+    label: "Años de práctica",
+    value: siteProfile.yearsOfPractice,
+    detail: "Experiencia enfocada en personas y familias.",
+  },
+  {
+    label: "Especialización",
+    value: siteProfile.specialization,
+    detail: "Enfoque legal definido, sin dispersión.",
+  },
+  {
+    label: "Enfoque local",
+    value: siteProfile.localFocus,
+    detail: "Contexto y atención en tu ciudad.",
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title={`${siteProfile.brand} | ${siteProfile.lawyerName}`}
+  description={`Asesoría legal clara para personas y familias en ${siteProfile.city}. Diagnóstico, estrategia y ejecución con seguimiento puntual.`}
+>
+  <SiteHeader />
+
+  <main>
+    <section class="hero-main-section">
+      <div class="hero-shell hero-main hero-full hero-full-bleed">
+        <div class="hero-content container-ultra hero-full-grid px-6 pb-10 md:px-10 md:pb-12 lg:px-14 lg:pb-14">
+          <div class="hero-copy">
+              <p class="label-eyebrow !text-[#c9ced4] fade-up">Asesoría legal clara y estratégica</p>
+            <p class="mt-3 text-sm text-[#d0d5db]">{siteProfile.city}</p>
+            <h1 class="fade-up delay-1 mt-5 max-w-2xl text-5xl leading-[0.98] font-medium text-white md:text-7xl">
+              Cuando un conflicto te preocupa, necesitas claridad y un plan.
+            </h1>
+            <p class="fade-up delay-2 mt-6 max-w-xl text-lg leading-relaxed text-[#d7dce2]">
+              Te acompaño a entender tu situación legal con calma, definir opciones viables y avanzar con pasos
+              claros.
+            </p>
+            <div class="fade-up delay-3 mt-8 flex flex-wrap gap-3">
+              <a href="#consulta" class="btn-gold inline-flex">{siteProfile.ctaLabel}</a>
+              <a href={siteProfile.phoneHref} class="btn-outline-light inline-flex">Llamar ahora</a>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2">
+                <span class="premium-chip">Atención 1:1</span>
+              <span class="premium-chip">Seguimiento por escrito</span>
+              <span class="premium-chip">Lenguaje claro</span>
+            </div>
+          </div>
+
+          <div class="hero-visual hero-visual-plain fade-up delay-2">
+            <div class="hero-portrait"></div>
+            <article class="hero-floating-card">
+              <p class="label-eyebrow !text-[#c9ced4]">Abogado</p>
+              <h2 class="mt-2 text-2xl text-white">{siteProfile.lawyerName}</h2>
+                <p class="mt-2 text-sm text-[#d7dce2]">Atención legal en {siteProfile.city}</p>
+            </article>
+            <div class="hero-stat-grid">
+              <article class="hero-mini-stat">
+                <p class="hero-mini-value">Familiar</p>
+                  <p class="hero-mini-label">Especialización</p>
+              </article>
+              <article class="hero-mini-stat">
+                <p class="hero-mini-value">Civil</p>
+                <p class="hero-mini-label">Práctica</p>
+              </article>
+              <article class="hero-mini-stat">
+                <p class="hero-mini-value">SLP</p>
+                <p class="hero-mini-label">Enfoque local</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero-tail-section">
+      <div class="container-ultra py-10 md:py-12">
+        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {
+            heroCredentials.map((item) => (
+              <article class="metric-card metric-card-impact">
+                <p class="label-eyebrow">{item.label}</p>
+                <p class="mt-3 text-lg leading-snug font-medium text-[color:var(--color-text)]">{item.value}</p>
+                <p class="mt-3 text-sm leading-relaxed text-[color:var(--color-muted)]">{item.detail}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="enfoque" class="section-divider section-light">
+      <div class="container-editorial py-16 md:py-20">
+        <p class="label-eyebrow">Cómo trabajo</p>
+        <h2 class="mt-4 max-w-2xl text-3xl leading-tight font-medium md:text-4xl">Una ruta clara para cada decisión legal.</h2>
+        <div class="mt-10 grid gap-4 lg:grid-cols-3">
+          {
+            workSteps.map((step, index) => (
+              <article class="vivid-card p-6">
+                <p class="label-eyebrow">Paso {(index + 1).toString().padStart(2, "0")}</p>
+                <h3 class="mt-3 text-2xl font-medium text-[color:var(--color-text)]">{step.title}</h3>
+                <p class="mt-3 leading-relaxed text-[color:var(--color-muted)]">{step.description}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="mt-6 text-sm italic text-[color:var(--color-muted)]">
+          Si tu caso no es mi especialidad, te canalizo con alguien adecuado.
+        </p>
+      </div>
+    </section>
+
+    <section id="areas" class="section-divider section-dark">
+      <div class="container-ultra py-16 md:py-20">
+        <p class="label-eyebrow">Áreas de práctica</p>
+        <h2 class="mt-4 text-3xl leading-tight font-medium md:text-4xl">
+          Servicios legales para personas y familias en San Luis Potosí.
+        </h2>
+        <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {
+            practiceAreas.map((area) => (
+              <article class="vivid-card flex h-full flex-col p-6">
+                <span class="area-badge mb-4">{area.title.slice(0, 2)}</span>
+                <h3 class="text-2xl font-medium">{area.title}</h3>
+                <p class="mt-3 grow leading-relaxed text-[color:var(--color-muted)]">{area.summary}</p>
+                <a
+                  class="mt-6 text-sm font-medium text-[color:var(--color-accent)] transition-colors hover:text-[color:var(--color-accent-strong)]"
+                  href={`/areas/${area.slug}`}
+                >
+                  Ver detalles -&gt;
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider section-light">
+      <div class="container-editorial py-16 md:py-20">
+        <p class="label-eyebrow">Casos típicos que atiendo</p>
+        <h2 class="mt-4 max-w-3xl text-3xl leading-tight font-medium md:text-4xl">
+          Escenarios reales, expectativas claras y documentación ordenada.
+        </h2>
+        <div class="mt-8 space-y-3">
+          {
+            typicalCases.map((item) => (
+              <details class="vivid-card hide-summary-marker group p-5">
+                <summary class="flex cursor-pointer items-start justify-between gap-4">
+                  <span class="text-xl leading-snug font-medium">{item.title}</span>
+                  <span class="mt-1 text-[color:var(--color-muted)] transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <div class="mt-5 grid gap-4 text-sm text-[color:var(--color-muted)] md:grid-cols-3">
+                  <div>
+                    <p class="label-eyebrow">Objetivo</p>
+                    <p class="mt-2">{item.objective}</p>
+                  </div>
+                  <div>
+                    <p class="label-eyebrow">Tiempos aproximados</p>
+                    <p class="mt-2">{item.time}</p>
+                  </div>
+                  <div>
+                    <p class="label-eyebrow">Documentos comunes</p>
+                    <p class="mt-2">{item.documents}</p>
+                  </div>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+        <div class="mt-8">
+          <a href="/preguntas-frecuentes" class="btn-cta">
+            Ver preguntas frecuentes
+            <span class="btn-cta-icon">&gt;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider section-dark">
+      <div class="container-ultra py-16 md:py-20">
+        <p class="label-eyebrow">Testimonios</p>
+        <h2 class="mt-4 text-3xl leading-tight font-medium md:text-4xl">Referencias breves y verificables.</h2>
+        <div class="mt-10 grid gap-4 lg:grid-cols-3">
+          {
+            testimonials.map((item) => (
+              <article class="vivid-card p-6">
+                <p class="text-lg leading-relaxed text-[color:var(--color-text)]">"{item.quote}"</p>
+                <p class="mt-4 text-sm text-[color:var(--color-muted)]">- {item.source}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="articulos" class="section-divider section-light">
+      <div class="container-editorial py-16 md:py-20">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="label-eyebrow">Artículos</p>
+            <h2 class="mt-4 text-3xl leading-tight font-medium md:text-4xl">
+              Contenido legal útil para personas y familias en San Luis Potosí.
+            </h2>
+          </div>
+          <a href="/articulos" class="btn-cta">
+            Ver todos los artículos
+            <span class="btn-cta-icon">&gt;</span>
+          </a>
+        </div>
+        <div class="mt-10 grid gap-4 lg:grid-cols-3">
+          {
+            featuredArticles.map((article) => (
+              <article class="vivid-card p-6">
+                <p class="label-eyebrow tag-chip">{article.category}</p>
+                <h3 class="mt-3 text-2xl leading-snug font-medium">{article.title}</h3>
+                <p class="mt-3 leading-relaxed text-[color:var(--color-muted)]">{article.description}</p>
+                <p class="mt-5 text-sm text-[color:var(--color-muted)]">{article.readingTime}</p>
+                <a class="btn-cta mt-5 w-fit" href={`/articulos/${article.slug}`}>
+                  Leer artículo
+                  <span class="btn-cta-icon">&gt;</span>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="consulta" class="section-divider consultation-band">
+      <div class="container-ultra consultation-grid px-6 py-16 md:px-10 md:py-20 lg:px-14">
+        <div>
+          <p class="label-eyebrow !text-[#c9ced4]">Consulta inicial</p>
+          <h2 class="mt-4 max-w-3xl text-4xl leading-tight font-medium text-white md:text-5xl">
+            Agenda una consulta inicial de 15 minutos.
+          </h2>
+          <p class="mt-5 max-w-3xl text-lg text-[#d3dee8]">
+            Revisamos tu situación, definimos prioridad legal y te llevas una ruta concreta para actuar en
+            {siteProfile.city}.
+          </p>
+          <p class="mt-3 text-sm text-[#c8d2dc]">Atención directa con {siteProfile.lawyerName}.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <a href={siteProfile.emailHref} class="btn-gold inline-flex">{siteProfile.ctaLabel}</a>
+            <a href={siteProfile.whatsappHref} class="consultation-link">Prefiero escribir por WhatsApp</a>
+          </div>
+        </div>
+
+        <aside class="consultation-panel">
+          <p class="label-eyebrow !text-[#c9ced4]">Qué obtienes en la consulta</p>
+          <ul class="consultation-list mt-5">
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Respuesta inicial en menos de 24 horas hábiles.</p>
+            </li>
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Atención 1:1 y explicación en lenguaje claro.</p>
+            </li>
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Siguientes pasos por escrito para decidir con calma.</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

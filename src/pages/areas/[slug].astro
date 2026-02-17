@@ -1,0 +1,197 @@
+---
+import SiteFooter from "../../components/site/SiteFooter.astro";
+import SiteHeader from "../../components/site/SiteHeader.astro";
+import { practiceAreas, type PracticeArea } from "../../data/practice-areas";
+import { siteProfile } from "../../data/site-profile";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+interface Props {
+  area: PracticeArea;
+}
+
+export function getStaticPaths() {
+  return practiceAreas.map((area) => ({
+    params: { slug: area.slug },
+    props: { area },
+  }));
+}
+
+const { area } = Astro.props as Props;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  name: `${siteProfile.brand} - ${area.title}`,
+  serviceType: area.title,
+  areaServed: siteProfile.city,
+  provider: {
+    "@type": "Organization",
+    name: siteProfile.brand,
+    url: siteProfile.siteUrl,
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: area.faq.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`${area.title} | ${siteProfile.brand}`}
+  description={`${area.summary} Atención en ${siteProfile.city}.`}
+  schemas={[serviceSchema, faqSchema]}
+>
+  <SiteHeader />
+
+  <main>
+    <section class="page-hero-section">
+      <div class="hero-shell page-hero-band hero-full-bleed">
+        <div class="hero-strip hero-content hidden md:block">
+          <div class="container-ultra flex items-center justify-between gap-5 px-6 py-3 text-xs text-[#c7ccd2] md:px-10 lg:px-14">
+            <span>{siteProfile.brand}</span>
+            <span>{siteProfile.lawyerName}</span>
+            <span>{siteProfile.city}</span>
+          </div>
+        </div>
+        <div class="hero-content container-ultra grid gap-10 px-6 py-12 md:px-10 md:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-14 lg:py-20">
+          <div>
+            <p class="label-eyebrow !text-[#c9ced4]">Area de practica</p>
+            <h1 class="mt-5 max-w-2xl text-4xl leading-tight font-medium text-white md:text-6xl">{area.title}</h1>
+            <p class="mt-5 max-w-2xl text-lg leading-relaxed text-[#d7dce2]">{area.summary}</p>
+            <p class="mt-4 text-sm text-[#c9ced4]">Atención legal en {siteProfile.city}.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#consulta-area" class="btn-gold inline-flex">{siteProfile.ctaLabel}</a>
+              <a href="/#areas" class="btn-outline-light inline-flex">Ver todas las areas</a>
+            </div>
+          </div>
+          <aside class="vivid-card rounded-[16px] p-6">
+            <p class="label-eyebrow">En esta area</p>
+            <ul class="mt-4 space-y-3 text-[color:var(--color-text)]">
+              {area.commonCases.slice(0, 3).map((item) => (
+                <li class="flex items-start gap-3">
+                  <span class="area-badge mt-0.5">OK</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider section-light">
+      <div class="container-editorial py-16 md:py-20">
+        <p class="label-eyebrow">Que resuelve</p>
+        <p class="mt-4 max-w-3xl text-xl leading-relaxed text-[color:var(--color-text)]">{area.solves}</p>
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          <article class="vivid-card p-6">
+            <p class="label-eyebrow">Casos comunes</p>
+            <p class="mt-3 text-3xl font-medium">{area.commonCases.length.toString().padStart(2, "0")}</p>
+            <p class="mt-2 text-sm text-[color:var(--color-muted)]">Escenarios frecuentes en consulta inicial.</p>
+          </article>
+          <article class="vivid-card p-6">
+            <p class="label-eyebrow">Ruta de trabajo</p>
+            <p class="mt-3 text-3xl font-medium">{area.process.length.toString().padStart(2, "0")}</p>
+            <p class="mt-2 text-sm text-[color:var(--color-muted)]">Etapas claras con seguimiento puntual.</p>
+          </article>
+          <article class="vivid-card p-6">
+            <p class="label-eyebrow">Preguntas frecuentes</p>
+            <p class="mt-3 text-3xl font-medium">{area.faq.length.toString().padStart(2, "0")}</p>
+            <p class="mt-2 text-sm text-[color:var(--color-muted)]">Dudas que resolvemos antes de iniciar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider section-dark">
+      <div class="container-ultra py-16 md:py-20">
+        <p class="label-eyebrow">Casos comunes</p>
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          {area.commonCases.map((item, index) => (
+            <article class="vivid-card p-6">
+              <p class="tag-chip label-eyebrow !tracking-[0.08em]">Caso {(index + 1).toString().padStart(2, "0")}</p>
+              <p class="mt-4 text-lg leading-relaxed text-[color:var(--color-text)]">{item}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider section-light">
+      <div class="container-editorial py-16 md:py-20">
+        <p class="label-eyebrow">Proceso</p>
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          {area.process.map((step, index) => (
+            <article class="vivid-card vivid-card-soft p-6">
+              <span class="area-badge">{(index + 1).toString().padStart(2, "0")}</span>
+              <p class="mt-4 text-lg leading-relaxed text-[color:var(--color-text)]">{step}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider section-dark">
+      <div class="container-ultra py-16 md:py-20">
+        <p class="label-eyebrow">FAQ</p>
+        <div class="mt-8 space-y-3">
+          {area.faq.map((item) => (
+            <details class="vivid-card hide-summary-marker group p-5">
+              <summary class="flex cursor-pointer items-start justify-between gap-4">
+                <span class="text-xl font-medium">{item.question}</span>
+                <span class="mt-1 text-[color:var(--color-muted)] transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-4 leading-relaxed text-[color:var(--color-muted)]">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="consulta-area" class="section-divider consultation-band">
+      <div class="container-ultra consultation-grid px-6 py-16 md:px-10 md:py-20 lg:px-14">
+        <div>
+          <p class="label-eyebrow !text-[#c9ced4]">Consulta inicial</p>
+          <h2 class="mt-4 max-w-3xl text-4xl leading-tight font-medium text-white md:text-5xl">
+            Revisamos tu caso y te propongo una ruta clara.
+          </h2>
+          <p class="mt-5 max-w-3xl text-lg text-[#d3dee8]">
+            Evaluamos riesgos, opciones y tiempos para que tomes decisiones con información clara en {siteProfile.city}.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <a href={siteProfile.emailHref} class="btn-gold inline-flex">{siteProfile.ctaLabel}</a>
+            <a href="/#areas" class="consultation-link">Volver a areas de practica</a>
+          </div>
+        </div>
+        <aside class="consultation-panel">
+          <p class="label-eyebrow !text-[#c9ced4]">Ruta recomendada</p>
+          <ul class="consultation-list mt-5">
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Diagnostico inicial de tu evidencia y objetivo.</p>
+            </li>
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Escenarios legales con riesgos y tiempos estimados.</p>
+            </li>
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Plan de acción concreto para comenzar.</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+import SiteFooter from "../components/site/SiteFooter.astro";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import { siteProfile } from "../data/site-profile";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title={`Aviso de Privacidad | ${siteProfile.brand}`}
+  description={`Aviso de privacidad de ${siteProfile.brand}.`}
+>
+  <SiteHeader />
+
+  <main>
+    <section class="page-hero-section">
+      <div class="hero-shell page-hero-band hero-full-bleed">
+        <div class="hero-strip hero-content hidden md:block">
+          <div class="container-ultra flex items-center justify-between gap-5 px-6 py-3 text-xs text-[#c7ccd2] md:px-10 lg:px-14">
+            <span>Legal</span>
+            <span>{siteProfile.brand}</span>
+            <span>{siteProfile.city}</span>
+          </div>
+        </div>
+        <div class="hero-content container-ultra px-6 py-12 md:px-10 md:py-16 lg:px-14 lg:py-20">
+          <p class="label-eyebrow !text-[#c9ced4]">Legal</p>
+          <h1 class="mt-5 max-w-3xl text-4xl leading-tight font-medium text-white md:text-6xl">Aviso de privacidad</h1>
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-[#d7dce2]">
+            Tratamiento de datos personales para consultas legales en {siteProfile.city}.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider section-light">
+      <div class="container-editorial py-16 md:py-20">
+        <article class="vivid-card p-7 md:p-9">
+          <p class="label-eyebrow">Documento base</p>
+          <p class="mt-4 max-w-3xl leading-relaxed text-[color:var(--color-muted)]">
+            Este es un placeholder de aviso de privacidad. Reemplaza este contenido con el texto legal definitivo
+            aplicable a tu despacho y jurisdicción. Incluye finalidades del tratamiento, fundamento legal, medios para
+            ejercer derechos ARCO y datos de contacto del responsable.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

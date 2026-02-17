@@ -1,0 +1,67 @@
+---
+import { siteProfile } from "../../data/site-profile";
+
+const navigation = [
+  { label: "Areas de practica", href: "/#areas" },
+  { label: "Enfoque", href: "/#enfoque" },
+  { label: "Artículos", href: "/articulos" },
+  { label: "Consulta", href: "/#consulta" },
+];
+
+const isHome = Astro.url.pathname === "/";
+const headerClass = isHome
+  ? "fixed inset-x-0 top-0 z-50 border-b border-[#b99a67]/20 bg-[color:var(--color-hero-strong)]/68 text-[#eaf1f7] backdrop-blur-md"
+  : "sticky top-0 z-50 border-b border-[#b99a67]/20 bg-[color:var(--color-hero-strong)]/95 text-[#eaf1f7] backdrop-blur-sm";
+---
+
+<header class={headerClass}>
+  <div class="hero-strip hidden md:block">
+    <div class="container-editorial flex h-9 items-center justify-between text-xs text-[#c7ccd2]">
+      <p>{siteProfile.city}</p>
+      <p>{siteProfile.schedule}</p>
+      <a href={siteProfile.phoneHref} class="transition-colors hover:text-white">
+        {siteProfile.phoneDisplay}
+      </a>
+    </div>
+  </div>
+  <div class="container-editorial">
+    <div class="flex h-20 items-center justify-between gap-4">
+      <a href="/" class="leading-tight text-white">
+        <span class="block font-medium tracking-wide">{siteProfile.brand}</span>
+        <span class="hidden text-xs text-[#b7c5d1] sm:block">{siteProfile.lawyerName}</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm text-[#c8d3db] md:flex">
+        {
+          navigation.map((item) => (
+            <a class="transition-colors hover:text-white" href={item.href}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a
+          href={siteProfile.whatsappHref}
+          class="inline-flex items-center gap-1 text-xs uppercase tracking-[0.12em] text-[#c4d0d9] transition-colors hover:text-white"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            class="h-4 w-4"
+            aria-hidden="true"
+          >
+            <path d="M20 11.3c0 4.8-3.9 8.7-8.8 8.7-1.5 0-2.9-.4-4.2-1.1L3 20l1.2-3.8A8.57 8.57 0 0 1 2.5 11c0-4.8 3.9-8.8 8.8-8.8S20 6.4 20 11.3Z"></path>
+            <path d="M8.6 7.8c.2-.4.5-.4.7-.4h.6c.2 0 .5 0 .7.5.2.6.8 1.9.9 2.1.1.2.1.4 0 .6-.1.2-.2.4-.3.5l-.4.5c-.1.1-.2.3-.1.5.1.2.6 1 1.2 1.6.8.7 1.5 1 1.8 1.1.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.5.4.1.2.1 1.1-.2 1.5-.2.4-1.2.8-1.6.8-.4 0-.9.1-2.7-.6-2.1-.9-3.4-3-3.5-3.1-.1-.1-.8-1.1-.8-2.2 0-1 .5-1.5.8-1.7Z"></path>
+          </svg>
+          WhatsApp
+        </a>
+        <a href="/#consulta" class="btn-gold hidden sm:inline-flex">{siteProfile.ctaLabel}</a>
+      </div>
+    </div>
+  </div>
+</header>

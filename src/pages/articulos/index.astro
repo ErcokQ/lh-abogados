@@ -1,0 +1,100 @@
+---
+import SiteFooter from "../../components/site/SiteFooter.astro";
+import SiteHeader from "../../components/site/SiteHeader.astro";
+import { articles } from "../../data/articles";
+import { siteProfile } from "../../data/site-profile";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const sortedArticles = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+---
+
+<BaseLayout
+  title={`Artículos | ${siteProfile.brand}`}
+  description={`Artículos legales de ${siteProfile.brand} para personas y familias en ${siteProfile.city}.`}
+>
+  <SiteHeader />
+
+  <main>
+    <section class="page-hero-section">
+      <div class="hero-shell page-hero-band hero-full-bleed">
+        <div class="hero-strip hero-content hidden md:block">
+          <div class="container-ultra flex items-center justify-between gap-5 px-6 py-3 text-xs text-[#c7ccd2] md:px-10 lg:px-14">
+            <span>Blog legal</span>
+            <span>{siteProfile.city}</span>
+            <span>Contenido actualizado de forma constante</span>
+          </div>
+        </div>
+        <div class="hero-content container-ultra px-6 py-12 md:px-10 md:py-16 lg:px-14 lg:py-20">
+          <p class="label-eyebrow !text-[#c9ced4]">Artículos</p>
+          <h1 class="mt-5 max-w-3xl text-4xl leading-tight font-medium text-white md:text-6xl">
+            Guía legal clara para tomar mejores decisiones.
+          </h1>
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-[#d7dce2]">
+            Publicaciones enfocadas en casos reales de derecho familiar, civil y sucesiones en {siteProfile.city}.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider section-light">
+      <div class="container-editorial py-16 md:py-20">
+        <div class="grid gap-4 lg:grid-cols-3">
+          {
+            sortedArticles.map((article) => (
+              <article class="vivid-card flex h-full flex-col p-6">
+                <p class="label-eyebrow tag-chip">{article.category}</p>
+                <h2 class="mt-4 text-2xl leading-snug font-medium text-[color:var(--color-text)]">{article.title}</h2>
+                <p class="mt-3 grow leading-relaxed text-[color:var(--color-muted)]">{article.description}</p>
+                <p class="mt-4 text-sm text-[color:var(--color-muted)]">
+                  {article.readingTime} | {article.cityContext}
+                </p>
+                <a class="btn-cta mt-5 w-fit" href={`/articulos/${article.slug}`}>
+                  Leer articulo
+                  <span class="btn-cta-icon">></span>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider consultation-band">
+      <div class="container-ultra consultation-grid px-6 py-16 md:px-10 md:py-20 lg:px-14">
+        <div>
+          <p class="label-eyebrow !text-[#c9ced4]">Consulta inicial</p>
+          <h2 class="mt-4 max-w-3xl text-4xl leading-tight font-medium text-white md:text-5xl">
+            Resolvemos tu caso con una ruta clara desde la primera llamada.
+          </h2>
+          <p class="mt-5 max-w-3xl text-lg text-[#d3dee8]">
+            Si algun tema del blog se parece a tu situación, revisamos tu contexto y definimos siguientes pasos en
+            {` ${siteProfile.city}`}.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <a href={siteProfile.emailHref} class="btn-gold inline-flex">{siteProfile.ctaLabel}</a>
+            <a href={siteProfile.whatsappHref} class="consultation-link">Prefiero escribir por WhatsApp</a>
+          </div>
+        </div>
+        <aside class="consultation-panel">
+          <p class="label-eyebrow !text-[#c9ced4]">Consulta clara</p>
+          <ul class="consultation-list mt-5">
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Revision inicial de riesgos y opción mas viable.</p>
+            </li>
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Explicación simple, sin tecnicismos innecesarios.</p>
+            </li>
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Proximo paso definido por escrito.</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

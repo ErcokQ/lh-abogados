@@ -1,0 +1,122 @@
+---
+import SiteFooter from "../../components/site/SiteFooter.astro";
+import SiteHeader from "../../components/site/SiteHeader.astro";
+import { articles, type Article } from "../../data/articles";
+import { siteProfile } from "../../data/site-profile";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+interface Props {
+  article: Article;
+}
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props as Props;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: article.title,
+  description: article.description,
+  datePublished: article.publishedAt,
+  author: {
+    "@type": "Person",
+    name: siteProfile.lawyerName,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: siteProfile.brand,
+    url: siteProfile.siteUrl,
+  },
+  about: [article.category, siteProfile.city],
+  mainEntityOfPage: `${siteProfile.siteUrl}/articulos/${article.slug}`,
+};
+---
+
+<BaseLayout
+  title={`${article.title} | ${siteProfile.brand}`}
+  description={article.description}
+  schemas={[articleSchema]}
+>
+  <SiteHeader />
+
+  <main>
+    <section class="page-hero-section">
+      <div class="hero-shell page-hero-band hero-full-bleed">
+        <div class="hero-strip hero-content hidden md:block">
+          <div class="container-ultra flex items-center justify-between gap-5 px-6 py-3 text-xs text-[#c7ccd2] md:px-10 lg:px-14">
+            <span>{article.category}</span>
+            <span>{article.readingTime}</span>
+            <span>{article.cityContext}</span>
+          </div>
+        </div>
+        <div class="hero-content container-ultra px-6 py-12 md:px-10 md:py-16 lg:px-14 lg:py-20">
+          <p class="label-eyebrow !text-[#c9ced4]">Articulo legal</p>
+          <h1 class="mt-5 max-w-3xl text-4xl leading-tight font-medium text-white md:text-6xl">{article.title}</h1>
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-[#d7dce2]">{article.description}</p>
+        </div>
+      </div>
+    </section>
+
+    <article class="section-divider section-light">
+      <div class="container-editorial py-16 md:py-20">
+        <div class="space-y-10">
+          {
+            article.sections.map((section) => (
+              <section class="vivid-card p-7">
+                <h2 class="text-2xl leading-tight font-medium text-[color:var(--color-text)]">{section.heading}</h2>
+                <div class="mt-4 space-y-4">
+                  {section.paragraphs.map((paragraph) => (
+                    <p class="leading-relaxed text-[color:var(--color-muted)]">{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+            ))
+          }
+        </div>
+      </div>
+    </article>
+
+    <section class="section-divider consultation-band">
+      <div class="container-ultra consultation-grid px-6 py-16 md:px-10 md:py-20 lg:px-14">
+        <div>
+          <p class="label-eyebrow !text-[#c9ced4]">Consulta legal</p>
+          <h2 class="mt-4 max-w-3xl text-4xl leading-tight font-medium text-white md:text-5xl">
+            Si tu caso se parece a este escenario, lo revisamos contigo.
+          </h2>
+          <p class="mt-5 max-w-3xl text-lg text-[#d3dee8]">
+            Analizamos documentos, tiempos y riesgos para que tengas una decision legal clara en {siteProfile.city}.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <a href={siteProfile.emailHref} class="btn-gold inline-flex">{siteProfile.ctaLabel}</a>
+            <a href="/articulos" class="consultation-link">Volver a artículos</a>
+          </div>
+        </div>
+        <aside class="consultation-panel">
+          <p class="label-eyebrow !text-[#c9ced4]">Evaluación inicial</p>
+          <ul class="consultation-list mt-5">
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Contexto legal explicado paso a paso.</p>
+            </li>
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Opciones viables según tu evidencia.</p>
+            </li>
+            <li>
+              <span class="consultation-dot"></span>
+              <p>Plan inmediato para actuar sin improvisar.</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

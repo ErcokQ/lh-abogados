@@ -1,0 +1,45 @@
+---
+import { siteProfile } from "../../data/site-profile";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container-ultra px-6 py-12 md:px-10 md:py-14 lg:px-14">
+    <div class="site-footer-grid grid gap-8 text-sm md:grid-cols-3">
+      <div>
+        <p class="label-eyebrow">Despacho</p>
+        <p class="mt-3 site-footer-strong">{siteProfile.brand}</p>
+        <p>{siteProfile.lawyerName}</p>
+        <p>{siteProfile.city}</p>
+        <p>{siteProfile.addressLine}</p>
+      </div>
+      <div>
+        <p class="label-eyebrow">Horario</p>
+        <p class="mt-3">{siteProfile.schedule}</p>
+        <p>Atención presencial con cita previa</p>
+        <a class="mt-3 block transition-colors" href={siteProfile.phoneHref}>
+          {siteProfile.phoneDisplay}
+        </a>
+        <a class="mt-2 block transition-colors" href={siteProfile.emailHref}>
+          {siteProfile.emailDisplay}
+        </a>
+      </div>
+      <div>
+        <p class="label-eyebrow">Legal</p>
+        <a class="mt-3 block transition-colors" href="/aviso-de-privacidad">
+          Aviso de privacidad
+        </a>
+        <a class="mt-2 block transition-colors" href="/preguntas-frecuentes">
+          Preguntas frecuentes
+        </a>
+        <p>Cédula profesional: {siteProfile.professionalLicense}</p>
+      </div>
+    </div>
+
+    <div class="site-footer-bottom mt-8 flex flex-wrap items-center justify-between gap-3 pt-5 text-xs">
+      <p>&copy; {currentYear} {siteProfile.brand}. Todos los derechos reservados.</p>
+      <a href={siteProfile.whatsappHref} class="site-footer-whatsapp">WhatsApp</a>
+    </div>
+  </div>
+</footer>

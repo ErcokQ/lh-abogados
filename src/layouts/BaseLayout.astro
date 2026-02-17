@@ -1,0 +1,80 @@
+---
+import "../styles/global.css";
+import { siteProfile } from "../data/site-profile";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  schemas?: Record<string, unknown>[];
+}
+
+const { title, description, canonical, schemas = [] } = Astro.props as Props;
+
+const canonicalUrl = canonical ?? `${siteProfile.siteUrl}${Astro.url.pathname}`;
+const hasPendingPhone = siteProfile.phoneDisplay.toLowerCase().includes("pendiente");
+const hasPendingEmail = siteProfile.emailDisplay.toLowerCase().includes("pendiente");
+
+const localBusinessSchema: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${siteProfile.siteUrl}/#localbusiness`,
+  name: siteProfile.brand,
+  url: siteProfile.siteUrl,
+  areaServed: siteProfile.serviceAreas,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: siteProfile.addressLine,
+    addressLocality: siteProfile.locality,
+    addressRegion: siteProfile.region,
+    postalCode: siteProfile.postalCode,
+    addressCountry: siteProfile.country,
+  },
+  openingHours: "Mo-Fr 09:00-18:00",
+};
+
+if (!hasPendingPhone) {
+  localBusinessSchema.telephone = siteProfile.phoneDisplay;
+}
+
+if (!hasPendingEmail) {
+  localBusinessSchema.email = siteProfile.emailDisplay;
+}
+
+const legalServiceSchema: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": `${siteProfile.siteUrl}/#legalservice`,
+  name: `${siteProfile.brand} - ${siteProfile.lawyerName}`,
+  url: siteProfile.siteUrl,
+  areaServed: siteProfile.serviceAreas,
+  provider: {
+    "@id": `${siteProfile.siteUrl}/#localbusiness`,
+  },
+  serviceType: ["Derecho familiar", "Derecho civil", "Sucesiones"],
+};
+
+const pageSchemas = [localBusinessSchema, legalServiceSchema, ...schemas];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {
+      pageSchemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body class="antialiased">
+    <slot />
+  </body>
+</html>
